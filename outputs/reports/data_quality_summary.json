@@ -1,0 +1,241 @@
+{
+  "raw_train_rows": 248248,
+  "clean_rows": 244114,
+  "series": 3083,
+  "stockout_months_corrected": 5799,
+  "anomalies_flagged": 2985,
+  "before_after": {
+    "Region spellings": [
+      30,
+      6
+    ],
+    "Channel spellings": [
+      17,
+      4
+    ],
+    "SKU_ID spellings": [
+      2659,
+      598
+    ],
+    "Rows": [
+      248248,
+      244114
+    ],
+    "Blank Units_Sold": [
+      3362,
+      0
+    ]
+  },
+  "issues": [
+    {
+      "Issue_Type": "Duplicate Record_ID",
+      "File": "train",
+      "Rows_Affected": 3682,
+      "Action": "Kept row with latest Load_Timestamp (business rule 2)",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Non-standard date format",
+      "File": "train",
+      "Rows_Affected": 9821,
+      "Action": "Parsed to YYYY-MM",
+      "Example": "['2019-01-01', '01/2019', '01/2019']"
+    },
+    {
+      "Issue_Type": "Year typo 2062",
+      "File": "train",
+      "Rows_Affected": 30,
+      "Action": "Changed to 2026: Year column and Load_Timestamp both show 2026",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Unparseable / out-of-range date",
+      "File": "train",
+      "Rows_Affected": 0,
+      "Action": "Row removed",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Year/Month disagree with Date",
+      "File": "train",
+      "Rows_Affected": 246,
+      "Action": "Year and Month rebuilt from Date (business rule 1)",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "SKU_ID alias",
+      "File": "train",
+      "Rows_Affected": 3683,
+      "Action": "Normalised case, separator and zero-padding; all map to sku_master",
+      "Example": "['THM008', 'PMP-55', 'BSS-38']"
+    },
+    {
+      "Issue_Type": "SKU not in master",
+      "File": "train",
+      "Rows_Affected": 0,
+      "Action": "Row removed",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Region label variant",
+      "File": "train",
+      "Rows_Affected": 6117,
+      "Action": "Mapped to 6 standard regions ('NA' = North America)",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Sales_Channel label variant",
+      "File": "train",
+      "Rows_Affected": 3683,
+      "Action": "Mapped to 4 standard channels",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Missing Region",
+      "File": "train",
+      "Rows_Affected": 737,
+      "Action": "665 recovered from unique SKU+Customer+Channel; 72 removed (no evidence)",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Missing Product_Family",
+      "File": "train",
+      "Rows_Affected": 1228,
+      "Action": "Filled from sku_master",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Family contradicts sku_master",
+      "File": "train",
+      "Rows_Affected": 0,
+      "Action": "sku_master value used",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Units with thousands separator",
+      "File": "train",
+      "Rows_Affected": 44,
+      "Action": "Comma removed",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Units '-' (dash)",
+      "File": "train",
+      "Rows_Affected": 217,
+      "Action": "Set to 0: revenue is 0 on every dash row",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Negative units",
+      "File": "train",
+      "Rows_Affected": 490,
+      "Action": "Sign flipped: sizes match normal orders (median ratio ~1.1x), not returns",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Missing price (0 on a sale)",
+      "File": "train",
+      "Rows_Affected": 745,
+      "Action": "Replaced by SKU-year median USD price (rule 4: same price in every region)",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Price scale error (x100, cents as dollars)",
+      "File": "train",
+      "Rows_Affected": 614,
+      "Action": "Replaced by SKU-year median USD price (rule 4: same price in every region)",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Currency error (EUR entered as USD)",
+      "File": "train",
+      "Rows_Affected": 498,
+      "Action": "Replaced by SKU-year median USD price (rule 4: same price in every region)",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Price scale error (x10)",
+      "File": "train",
+      "Rows_Affected": 385,
+      "Action": "Replaced by SKU-year median USD price (rule 4: same price in every region)",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Blank units",
+      "File": "train",
+      "Rows_Affected": 3326,
+      "Action": "2946 recovered as Revenue / Price; 380 removed",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Unit scale error",
+      "File": "train",
+      "Rows_Affected": 368,
+      "Action": "Units set to Revenue / Price",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Revenue does not reconcile",
+      "File": "train",
+      "Rows_Affected": 2295,
+      "Action": "Revenue recomputed as Units x Price",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Several lines per Date-SKU-Region",
+      "File": "train",
+      "Rows_Affected": 0,
+      "Action": "Units and revenue summed into one row",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Known stockout month",
+      "File": "inventory_stockouts",
+      "Rows_Affected": 5799,
+      "Action": "Demand = Requested_Units (unconstrained). Shipped matches Units_Sold in 99% of rows",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Missing rows inside active series",
+      "File": "train",
+      "Rows_Affected": 2477,
+      "Action": "Left missing (not zero); LatAm ERP migration 2023-03..05 and EOL explain part of them",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Duplicate month",
+      "File": "macro_indicators",
+      "Rows_Affected": 1,
+      "Action": "Two conflicting 2022-06 rows averaged",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "PMI decimal shift",
+      "File": "macro_indicators",
+      "Rows_Affected": 1,
+      "Action": "Multiplied by 10 (4.79 -> 47.9)",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Auto production as fraction, not percent",
+      "File": "macro_indicators",
+      "Rows_Affected": 12,
+      "Action": "Multiplied by 100 (-0.015 -> -1.5)",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Missing indicator values",
+      "File": "macro_indicators",
+      "Rows_Affected": 5,
+      "Action": "Linear interpolation between months",
+      "Example": ""
+    },
+    {
+      "Issue_Type": "Sales after EOL_Date",
+      "File": "train vs sku_master",
+      "Rows_Affected": 0,
+      "Action": "Flagged; master data contradicts transactions",
+      "Example": ""
+    }
+  ]
+}
