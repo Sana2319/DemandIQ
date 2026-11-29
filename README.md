@@ -98,16 +98,4 @@ See `DECISIONS.md` for every major choice with alternatives and evidence.
 ## Limitations
 
 The stockout file is incomplete, so some hidden demand remains (e.g. the 2021–22 chip shortage in Electrical Assemblies). The Orion factor comes from one analogue event. MEA has the shortest history and the highest error (39.8% WAPE).
-
-## Likely jury questions
-
-- **Why a global model?** 3,000+ short, noisy series. One model learns shared patterns (seasonality, price-rise behaviour) across all of them; separate models per series would overfit.
-- **Why LightGBM over Random Forest?** Gradient boosting usually wins on tabular data, handles missing values and categories natively, trains fast, and supports Tweedie and quantile losses.
-- **Why Tweedie?** Demand is non-negative, has many zeros and a long right tail. Tweedie is designed for exactly that shape.
-- **Leakage?** Every feature uses data up to the origin month only; the backtest repeats the real situation (forecast 19 months from a past month).
-- **Stockouts?** In stockout months we used Requested_Units because the brief asks for unconstrained demand.
-- **Errors vs events?** Errors have mechanical evidence (exact ×10/×100 ratios, currency ratio in one region, revenue = 0 on dashes). Events match the calendar, stockout file or a price rise. Anything else is flagged for review, not deleted.
-- **New SKUs?** Predecessor's demand × ramp-up measured from 132 historical launches.
-- **What is different about your solution?** It explains itself: every historical month says whether it can be trusted, and every forecast says why it looks the way it does and what a planner should do.
-- **Is the what-if a prediction?** No. It re-runs the trained model with PMI changed, to show sensitivity. Other indicators are held fixed.
-- **WAPE?** Total absolute error ÷ total actual demand. 30% means the forecast is off by 30 units per 100 units sold, weighted by volume.
+eans the forecast is off by 30 units per 100 units sold, weighted by volume.
